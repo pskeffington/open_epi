@@ -1,33 +1,18 @@
-# Validation and release acceptance
+# OPEN Epi — validation contract
 
-## Evidence ladder
-
-PLANNED -> IMPLEMENTED -> STATICALLY CHECKED -> EXECUTED -> INSPECTED -> ACCEPTED. Unrun checks are PENDING; failed checks are FAIL. No claim of acceptance without a reproducible result and reviewer where required.
+Each method must have a method ID/version, design, input domain, denominator and unit, estimand, formula/reference, assumptions, CI/test method, missingness and zero-cell policy, independently specified expected outputs and error behavior. Reference source: authoritative methods literature and versioned independent R scripts or verified hand calculations; vendor examples supplement, not replace, numerical verification. Record exact package versions, commands, input hashes and numeric tolerances before execution. Counts exact; for finite floating values set per-method absolute/relative tolerances with rationale (initial proposal 1e-8 absolute and 1e-6 relative for well-conditioned simple calculations, review per method). Never pass incorrect undefined/overflowing values as valid. Avoid arbitrary continuity corrections. Use test cases that separate estimands and catch reversed groups.
 
 | Gate | Required evidence |
 |---|---|
-| Build | Clean Linux clone; exact toolchain and lockfile; build and test logs; CI commit |
-| Data integrity | Round trips, type and missingness preservation, corruption detection, atomic writes, recovery |
-| Statistics | Method definition, independent reference values and tolerances specified before comparison, edge cases, source/version, reproducible script |
-| Survey | All supported question types, invalid constraints, branching, skipped/missing, immutable versions, interrupted sessions and export |
-| Accessibility | Keyboard navigation, visible focus, labels, screen-reader tests where supported, contrast, readable errors, accessible exports; record limitations, no unsupported Section 508 claim |
-| Privacy | Synthetic fixtures only by default; no secrets/PHI in logs or Git; offline operation; explicit network consent; scope boundaries |
-| Security | Threat model, reviewed dependency licenses, vulnerability audit, unsafe parser tests, authorization checks where relevant, release provenance/SBOM |
-| Runtime | Actual Linux desktop interaction, not just compilation; clean install, uninstall, offline operation and restore |
-| Interoperability | Document/data format fixture comparison; no claim of full product compatibility without representative tests |
-| Economic | Dated price sources and equal-task benchmark; distinguish individual, academic and institutional prices; documented costs and uncertainty |
+| Build | Clean Linux locked build, tests, fmt/Clippy, CI ref |
+| Data | Round-trip exact values/coding, source hash, missingness, safe failures, restore |
+| Epidemiology | Reference comparisons and edge cases for every shipped design/method |
+| Diagnostic | Score ties, threshold direction, confusion counts and independent AUC/CI |
+| Study design | Named formula, input checks, sample-size rounding and independent results |
+| Desktop | Actual Linux interaction, keyboard workflow, readable errors and accessible labels |
+| Reports | Engine/table/figure agreement, export/reopen, rendered output inspection |
+| Security | No default network, safe parsing, no sensitive fixtures, dependency audit/SBOM |
+| Release | Clean installation, offline end-to-end workflow, recovery, sign-off |
+| Paid-task benchmark | Equivalent task scoped to specific method, test dataset, accuracy, user workflow, license terms and total-cost assumptions; unavailable licensed tests marked pending |
 
-Use deterministic synthetic fixtures with expected outputs and hash manifests. Use independently generated reference results, not values derived from the same implementation. Handle undefined estimates explicitly rather than hiding errors. Test unknown formats, malformed files and interrupted writes. Record performance baseline (fixture size, hardware, memory, runtime); set numerical performance targets only after a measured baseline.
-
-## Evidence template
-
-- Pass ID, scope, commit/branch, date, runner/OS and toolchain.
-- Input fixture identifiers, hashes, expected values and source.
-- Exact commands, exit status, observed result, CI/artifact URLs.
-- Static vs execution vs visual/human results separately.
-- Known defects, impact, rollback, next action and owner.
-- Decision: READY / IN PROGRESS / BLOCKED / REVIEW / ACCEPTED / DEFERRED.
-
-## Data governance
-
-Public repository and CI are not suitable for confidential health records. Use synthetic data and approved public non-identifiable data. Real research data requires study-specific authorization, institutional policy, privacy and security review, storage/retention rules and risk assessment before use. No health diagnoses, automated clinical decisions or certification claims. Any AI-assisted screening, writing, coding or transcription must be reviewable and must not transmit data without explicit permission.
+Use evidence ladder: PLANNED, IMPLEMENTED, STATICALLY CHECKED, EXECUTED, INSPECTED, ACCEPTED. No promotion merely because code was written, CI passed or plan exists. Record limitations and failures honestly. No real PHI in Git/CI, clinical recommendations, claim of regulatory compliance or assertions of full commercial equivalence. Benchmark only functions relevant to epidemiology.

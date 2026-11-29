@@ -1,45 +1,54 @@
-# Capability and expenditure register
+# OPEN Epi — paid end-user capability comparison
 
-Purpose: prioritize paid end-user tasks, not government-wide market share. Candidate products are investigation targets, not qualified substitutes. Prices and savings are deliberately not asserted until official dated plan evidence is captured. No product affiliation implied.
+## Price evidence
 
-| ID | Priority | Capability/module | Paid comparison | Candidate open foundation | Qualification focus |
-|---|---|---|---|---|---|
-| C01 | P0 | open_epi: study tables, rates, risks, RR, OR | Commercial epidemiology packages | R; CDC Epi Info as historical reference | Denominators, exact/approximate CI, reproducibility |
-| C02 | P0 | open_survey: design, skip logic, collection | Qualtrics, SurveyMonkey | ODK, LimeSurvey, XLSForm | Offline completion, logic, exports, accessibility |
-| C03 | P0 | open_stats: visual statistical workflow | SAS, SPSS, Stata, JMP | R, jamovi, JASP | Reference estimates, missing data, assumptions |
-| C04 | P1 | open_review: review screening and extraction | Covidence, Rayyan | ASReview, Zotero | Deduplication, dual screening, audit, PRISMA export |
-| C05 | P1 | open_qual: coding and thematic analysis | NVivo, MAXQDA, Dedoose | QualCoder, Taguette | Stable text spans, codebook, memo, export |
-| C06 | P1 | open_graph: scientific graphics | GraphPad Prism | ggplot2, Plotly | Accurate labels/units, vector exports, accessible color |
-| C07 | P1 | open_power: sample size and power | PASS, nQuery | R stats/pwr | Assumptions, effect definition, reference cases |
-| C08 | P1 | open_transcribe: caption/transcript workflow | Otter, Rev | whisper.cpp | Local operation, timestamps, human correction |
-| C09 | P1 | open_gis: public health spatial analysis | ArcGIS | QGIS, PostGIS | CRS, joins, offline map, aggregation/privacy |
-| C10 | P1 | open_pdf: ingestion, annotation and OCR | Acrobat Pro | Tesseract and PDF libraries | Parser safety, fidelity, true redaction verification |
-| C11 | P1 | open_cite: references | EndNote | Zotero, CSL | Identifier provenance, RIS/BibTeX export |
-| C12 | P2 | open_illustrate: scientific diagrams | BioRender | Inkscape, permissively licensed assets | Original output, license provenance |
-| C13 | P2 | open_write: writing assistance | Grammarly | LanguageTool, local models | Opt-in, no silent changes, privacy |
-| C14 | P2 | open_project: research coordination | Project, Smartsheet | OpenProject | Dependencies, portable task export |
-| C15 | P2 | open_office: documents and spreadsheets | Microsoft 365 | LibreOffice, Rust-native candidates | OOXML round trips, accessibility, offline use |
+Public vendor list pricing reviewed 2026-11-29. USD unless noted. Annual single-user plans, new-purchase prices where applicable. Academic eligibility, taxes, location and renewals can differ. These are published offers, not actual individual purchases, market shares or verified savings. Each product is a comparison target for a subset of tasks only.
 
-## Source verification queue
+| Product | Individual plan | Price / year | Primary source |
+|---|---|---:|---|
+| PASS | Commercial single-user | $1,195 | https://www.ncss.com/online-store/ |
+| PASS | Academic single-user | $895 | https://www.ncss.com/online-store/?price=academic |
+| GraphPad Prism | Corporate personal | $520 | https://www.graphpad.com/how-to-buy/ |
+| GraphPad Prism | Academic personal | $260 | https://www.graphpad.com/how-to-buy/ |
+| GraphPad Prism | Student personal | $142 | https://www.graphpad.com/how-to-buy/ |
+| Stata/MP 2-core | Prof+ faculty/staff | $395 | https://www.stata.com/order/new/edu/profplus/ |
+| Stata/SE | Prof+ faculty/staff | $275 | https://www.stata.com/order/new/edu/profplus/ |
+| Stata/BE | Prof+ faculty/staff | $175 | https://www.stata.com/order/new/edu/profplus/ |
+| MedCalc | Single-user subscription | EUR 179 | https://www.medcalc.org/en/manual/png/ |
 
-Use official pages as primary records. Confirm actual prices and scope when conducting an expenditure pass. Official starting points:
-- CDC Epi Info: https://www.cdc.gov/epi-info/ (verify current product and support status).
-- SurveyMonkey pricing: https://www.surveymonkey.com/pricing/
-- GraphPad pricing: https://www.graphpad.com/pricing/
-- Stata: https://www.stata.com/order/
-- Covidence: https://www.covidence.org/
-- BioRender: https://www.biorender.com/
-- NVivo: https://lumivero.com/products/nvivo/
-- Dedoose: https://www.dedoose.com/
-- Adobe: https://www.adobe.com/acrobat.html
-- Zotero: https://www.zotero.org/
-- ODK: https://getodk.org/
-- XLSForm: https://xlsform.org/
-- R: https://www.r-project.org/
-- PRISMA: https://www.prisma-statement.org/
+CDC Epi Info is a historical free reference, not a paid product: https://www.cdc.gov/EpiInfo/ reports development and technical assistance discontinued since September 2025. Existing users may have free tools or institution-funded access. Do not conflate this application with CDC Epi Info or the separate OpenEpi project. Check branding before release.
 
-For each candidate record upstream URL, exact commit/tag, SPDX license, last release date, dependencies, redistribution terms, build result, functionality gaps and alternatives. For each paid comparison record SKU, plan, geographic region, price, billing period, tax, eligibility, source URL, observed date and captured evidence. Do not count free institutional access as out-of-pocket spend.
+## Capability source register
 
-## Cost model
+- S01 Stata epidemiology: https://www.stata.com/features/epidemiology/
+- S02 Stata epidemiologic tables: https://www.stata.com/features/overview/tables-for-epidemiologists/
+- S03 CDC StatCalc: https://www.cdc.gov/epiinfo/user-guide/statcalc/statcalcintro.html
+- S04 MedCalc ROC: https://www.medcalc.org/en/manual/roc-curves.php
+- S05 PASS scope and pricing: https://www.ncss.com/online-store/
+- S06 Prism licensing: https://www.graphpad.com/how-to-buy/ (verify exact graph/analysis method capabilities before comparative testing).
+- S07 CDC Epi Info: https://www.cdc.gov/EpiInfo/
 
-Annual avoidable licensing = sum of baseline subscriptions actually paid and fully replaceable. Net annual benefit = avoided recurring costs minus replacement recurring costs. One-time transition costs (migration, training, hardware) are separate. For a multi-year comparison use explicit price and adoption assumptions, avoid double counting bundles, and report uncertainty. Do not claim a savings amount without task-equivalence and cost evidence.
+## Requirements and engineering targets
+
+| ID | Benchmark | Target workflow | Priority | Pass |
+|---|---|---|---|---|
+| EPI-01 | Stata, CDC | Prevalence, incidence proportion, person-time rates, mortality with explicit population/time and intervals | P0 | P03 |
+| EPI-02 | Stata, CDC | Design-appropriate 2x2 risks, RR, OR, RD and intervals | P0 | P03 |
+| EPI-03 | Stata, CDC | 2x2 and 2xN contingency tables, chi-square and Fisher exact where defined | P0 | P03 |
+| EPI-04 | Stata, CDC | Stratified 2x2 tables, MH common OR, homogeneity diagnostics, explicitly chosen estimands | P0 | P04 |
+| EPI-05 | PASS, CDC | Single proportion/population survey sample size with design effect and finite population option | P0 | P05 |
+| EPI-06 | PASS, CDC | Cohort/cross-sectional and unmatched case-control sample size | P0 | P05 |
+| EPI-07 | MedCalc | Sensitivity, specificity, PPV/NPV, likelihood ratios and confidence intervals | P0 | P06 |
+| EPI-08 | MedCalc | Threshold tables, ROC curve, AUC and uncertainty | P0 | P06 |
+| EPI-09 | Prism comparison | Epidemiological rate/effect plots, forest plot, exportable tables/figures | P0 | P08 |
+| EPI-10 | Stata comparison | Logistic and Poisson models with exposure offset, adjusted estimates | P1 | P10 |
+| EPI-11 | MedCalc/Prism comparison | Kaplan–Meier, log-rank and Cox model after independent validation | P1 | P10 |
+| EPI-12 | CDC Epi Info | Outbreak case definitions as metadata, attack rates, epidemic curves and descriptive summaries | P1 | P09 |
+| EPI-13 | Stata, CDC | Matched case-control tables and exact McNemar | P1 | P09 |
+| EPI-14 | Stata comparison | Direct standardization and complex-survey estimates with explicit weights/design | P1 | P10 |
+
+Benchmark features beyond the cited core methods are proposed targets; verify current vendor method documentation before claiming parity. More than one tool can address the same workflow. Do not sum alternative or overlapping subscriptions as savings. Compare a predefined user task, exact procedure, supported scope, correctness, offline usability, accessibility, report quality and cost. Record whether users actually pay, and distinguish list-price exposure from net savings after migration/training/support. A zero mandatory license fee is the target, not a claim of zero total cost.
+
+## First paid-task substitution benchmark
+
+For each synthetic dataset: import or enter counts, specify study design, run the method, verify estimate/CI/test, generate a report, reopen and reproduce. Measure number of successful tasks, time and user steps, output correctness and costs. Compare against a lawfully available licensed tool when available, or documented public examples and independent R calculations. Mark licensed comparisons PENDING if no access. No benchmark results fabricated.

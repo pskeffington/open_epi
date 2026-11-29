@@ -1,41 +1,25 @@
 # OPEN Epi
 
-An open-source epidemiology and public health productivity software suite in Rust. Part of Operation: OPENsource.
+An open-source, local-first epidemiological analysis application written in Rust. OPEN Epi targets public health researchers and practitioners who need scientifically reproducible analysis without mandatory software subscriptions or cloud accounts.
 
-## Mission
+## Scope
 
-Reduce the direct cost of research, public health practice and scientific communication by providing independently deployable, local-first applications without mandatory subscriptions or cloud accounts.
+The application imports existing study datasets, supports aggregate-count calculators, computes epidemiological measures and uncertainty, evaluates diagnostic performance, plans study sample sizes, and exports epidemiological tables, figures and reports. Linux is the initial deployment target. The CLI and desktop UI share the same calculation engine.
+
+This repository is for OPEN Epi only. Standalone survey builders, general statistical packages, Office applications, transcription, literature review, general GIS, reference managers and other OPENsource projects are outside scope. Epidemiological analysis of imported survey responses is in scope; designing or distributing surveys is not.
 
 ## Development status
 
-Planning and requirements only. No application build, statistical qualification, regulatory compliance or production deployment is claimed. Initial releases target public, synthetic and appropriately authorized non-sensitive research data.
+Requirements and engineering plan only. No software build, numerical qualification, deployment or product-equivalence claim has been established.
 
-## Planned modules
+## Engineering documentation
 
-| Module | Capability |
-|---|---|
-| open_epi | Epidemiologic measures, study data management and reporting |
-| open_survey | Questionnaire design, validation, offline collection and export |
-| open_stats | Reproducible statistical workflows |
-| open_graph | Publication-quality scientific visualization |
-| open_review | Literature screening, extraction and review evidence |
-| open_qual | Interview coding, qualitative and mixed-methods analysis |
-| open_transcribe | Local transcription and caption export |
-| open_gis | Population health mapping and spatial analysis |
-| open_pdf / open_cite | Document processing and citation workflows |
-| open_illustrate | Scientific diagrams and reusable licensed assets |
-| open_power / open_write / open_project / open_office | Later productivity integrations |
+- [Roadmap](ROADMAP.md)
+- [Codex instructions](AGENTS.md)
+- [Implementation passes](docs/CODEX_IMPLEMENTATION.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Paid capability comparison and target register](docs/CAPABILITIES.md)
+- [Validation gates](docs/VALIDATION.md)
+- [Status](docs/STATUS.md)
 
-## Development documents
-
-- [Roadmap](ROADMAP.md) — sequenced milestones and release gates.
-- [Agent instructions](AGENTS.md) — mandatory Codex rules.
-- [Implementation passes](docs/CODEX_IMPLEMENTATION.md) — executable engineering work.
-- [Architecture and data contracts](docs/ARCHITECTURE.md) — proposed interfaces and repository layout.
-- [Capability and market register](docs/CAPABILITIES.md) — replacement targets and candidate dependencies.
-- [Validation and release gates](docs/VALIDATION.md) — evidence requirements.
-- [Development status](docs/STATUS.md) — accepted versus planned work.
-
-## License
-
-MIT. See [LICENSE](LICENSE). Third-party software, models, datasets, icons and fonts retain their own licenses. Their inclusion requires explicit compatibility and redistribution review.
+MIT license. See [LICENSE](LICENSE).

@@ -1,36 +1,27 @@
-# Codex engineering instructions
+# Codex — OPEN Epi engineering instructions
 
-## Mission and authority
+## Scope and authority
 
-Build OPEN Epi as a local-first, open-source public health productivity suite in Rust. Read README.md, ROADMAP.md, docs/ARCHITECTURE.md, docs/CODEX_IMPLEMENTATION.md, docs/CAPABILITIES.md, docs/VALIDATION.md and docs/STATUS.md before editing. Existing LICENSE is authoritative. Respect more specific nested AGENTS.md files if introduced.
+Build only the epidemiology application in this repository. Read README.md, ROADMAP.md, docs/CODEX_IMPLEMENTATION.md, docs/ARCHITECTURE.md, docs/CAPABILITIES.md, docs/VALIDATION.md and docs/STATUS.md. The current scope supersedes the former broad OPENsource suite plan. Do not create open_survey, open_stats, open_review or other standalone products. Do not edit external repositories. Preserve existing LICENSE.
 
-## Execution protocol
+## Execution
 
-1. Inspect current branch, git status, recent commits, repository tree and existing evidence. Do not discard user changes or overwrite accepted work.
-2. Select the first READY pass whose dependencies are satisfied. Execute one coherent pass per workstream. Parallel agents may work only on clearly owned, non-overlapping paths with agreed interfaces.
-3. Establish baseline, add focused tests, implement, run checks, and document exact results. Use small reviewable commits. Never force-push, expose secrets, or silently change licenses. Use a feature branch/PR for implementation unless the maintainer directs otherwise.
-4. Update docs/STATUS.md and an evidence record for the pass, including commit/reference, commands, toolchain, fixture checksums, test result and known limitations. Label unrun tests PENDING. Do not report compilation as a GUI, deployment or statistical acceptance result.
-5. If blocked, preserve evidence, record owner and cause, and select an independent ready task. Never bypass a safety or scientific validation gate.
+Inspect git status, current HEAD, tree and evidence. Select the first unblocked pass. Establish a baseline, implement one coherent change, test, document and commit it. Use a reviewable branch unless instructed otherwise. Never discard user changes or force-push. Record exact commands, toolchain, fixture hashes, observed results, commit and failures in evidence/Pxx.md and docs/STATUS.md. Pending checks are not passing checks. Do not advance a failed prerequisite. Escalate scope conflicts to maintainer.
 
-## Agent responsibilities
+## Engineering
 
-- Platform: workspace, shared schemas, storage, CLI, migrations, packaging.
-- Survey: form editor, validation, conditional logic, response lifecycle and interoperability.
-- Epidemiology/statistics: estimands, denominators, missingness, reproducible R/reference comparisons and uncertainty.
-- Research: review screening, extraction, coding, references and evidence provenance.
-- UX/accessibility: keyboard and assistive technology, error feedback, usability and export workflows.
-- Security/privacy: threat model, local storage, file parsers, permissions, dependency audit and release controls.
-- QA/release: independent fixture and regression verification, Linux runtime tests, release evidence.
-- Economics: verify public pricing, map equivalent tasks, document costs and avoid speculative savings.
+Use stable Rust, pin verified toolchain and dependency versions, commit Cargo.lock, use readable names and domain-focused comments, explicit Result errors, checked integer arithmetic, bounded allocations, safe file handling and typed inputs. Keep UI separate from epidemiological engine. No duplicated formulas in UI. Avoid custom cryptography, arbitrary code execution, macros from imported files and unnecessary unsafe. Document each method's source and assumptions. Run cargo fmt --all -- --check, cargo clippy --workspace --all-targets --locked -- -D warnings, cargo build --workspace --locked and cargo test --workspace --locked. Add Linux CI with minimal permissions, pinned actions and synthetic fixtures. If available, inspect the maintainer's rust_bp standards at exact ref; no assumptions about its content.
 
-## Rust engineering standards
+## Scientific rules
 
-Use stable Rust with an explicitly pinned toolchain after baseline verification. Commit Cargo.lock for applications. Use meaningful names, small functions, typed errors, clear public API docs and comments explaining domain reasoning and invariants. Prefer readable maintainable code over cleverness. Avoid unnecessary unsafe, global mutable state and unbounded allocations. Validate untrusted documents, paths and schema inputs; do not execute macros or arbitrary embedded code. Use rustfmt, Clippy and test gates; document exceptions rather than suppressing warnings indiscriminately. Separate UI, data, domain logic and adapter interfaces. Keep dependencies minimal and auditable. Inspect the maintainer's Rust best-practice repository if available and cite its exact ref; do not assume its contents.
+A method must state the study design, estimand, denominator/unit, reference group, missingness, interval/test method, and conditions of validity. Return typed undefined/non-estimable results with warnings rather than infinity/NaN as valid conclusions. No silent zero-cell corrections or automatic test selection based solely on significance. Independent hand calculations and pinned R scripts must verify each engine method. R is a validation dependency unless an explicitly accepted optional adapter is needed for advanced methods. Maintain a method inventory and references. Report effect estimates and uncertainty, not unsupported causal or clinical interpretations. Never claim clinical qualification.
 
-## Statistical and privacy rules
+## Data and release
 
-Define estimand, unit, denominator, missing-data policy, confidence interval method and applicable assumptions. Cross-check with trusted references and independently generated R or hand-calculated fixtures. Do not present observational associations as causal, or generic calculators as clinical advice. Keep results linked to data version, analysis settings and software version. Use synthetic/public non-identifiable data by default. No real PHI, personal identifiers, credentials or participant recordings in Git, CI, logs or public artifacts. Do not claim HIPAA compliance, IRB approval or medical-device status. Protect source files; avoid destructive writes. No network or AI upload without explicit consent; local inference is optional, not required for core tasks. Human review is required for substantive AI output.
+Default synthetic or approved public non-identifiable data. No PHI, participant identifiers, secrets or confidential records in Git, CI, logs or public examples. Local-only by default; no network or cloud upload. Validate file inputs, preserve original bytes and back up local projects. Accessibility testing requires actual keyboard and assistive technology checks. Do not claim HIPAA or Section 508 compliance without appropriate evidence. Use actual Linux runtime and recovery tests; do not equate a successful build with production readiness.
 
-## Definition of done
+## Responsibilities
 
-Acceptance criteria in the relevant pass and docs/VALIDATION.md must be met with evidence. A plan, scaffold, merge or passing unit test alone is not a production release. Report actual findings, failed checks, pending human review and next ready pass.
+Platform engineer owns workspace/store/CLI; epidemiology reviewer owns methods and estimands; independent QA verifies reference fixtures; UX engineer owns desktop and accessible reporting; security reviewer owns file handling/privacy/dependencies; maintainer approves release. These are roles, not evidence that agents or staff have been assigned.
+
+Next action: execute P01 only. No suite scaffolding.

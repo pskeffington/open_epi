@@ -1,22 +1,16 @@
-# Development status
+# OPEN Epi status
 
-Baseline observed: initial main commit fedf0849aca7b37cfc422d4895ea524e5eed2bd6 contains only README.md and MIT LICENSE. No application code or runtime evidence at this baseline.
+## Scope change
 
-| Pass | State | Evidence / next action |
+Previous documentation baseline 9e4644952a12e52cce9c840f4dd324a7482bc019 contained suite-wide planning and no source code. Maintainer instructed isolated OPEN Epi engineering/build scope and comparison to paid end-user tools. Current documents supersede prior suite-wide tasks. MIT license unchanged.
+
+| Pass | Status | Next evidence |
 |---|---|---|
-| M00 planning | REVIEW | Roadmap and Codex instructions authored; verify committed tree |
-| P01 workspace | READY | Implement minimal CLI/core/store, toolchain and Linux CI |
-| P02–P12 | NOT STARTED | Dependencies and gates in docs/CODEX_IMPLEMENTATION.md |
+| P01 | READY | Rust workspace, CLI smoke run, Linux CI |
+| P02–P08 | NOT STARTED | Data, epidemiology, design, diagnostics, UI, reports |
+| P09–P10 | NOT STARTED | Extended validated epidemiology |
+| P11 | NOT STARTED | Linux release and paid-task benchmark |
 
-## Handoff
+Published price comparison and task register recorded in CAPABILITIES.md. No actual customer spending, paid-product execution, runtime evidence or realized savings established. No code compiled or tests run in this documentation pass. No independent agents launched. Next action: P01 only.
 
-Active next pass: P01. Accountable role: platform lead, with maintainer acceptance. No engineering agents have been independently launched and no application builds or tests have run. Preserve MIT license. Proposed architecture and candidate upstream integrations require validation. No real health data in public Git or CI.
-
-## Open risks and decisions
-
-- R01: statistical correctness — independent numerical reference and domain review required.
-- R02: accessibility — native GUI selection depends on actual keyboard and assistive technology evaluation.
-- R03: dependency licensing — pin and verify upstream SPDX terms before redistribution.
-- R04: privacy — no sensitive records until reviewed controls and authorization exist.
-- R05: costs — no product-level savings until verified price and equivalent-workflow evidence.
-- R06: branding — check name/trademark availability before public release; open_epi is current repository identifier.
+Open decisions: exact dependency/toolchain versions, desktop accessibility ADR, storage approach, method-specific independent references and reviewer acceptance, product naming and licensing checks. No additional software-suite implementation in this repository.
